@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cây thông mật mã 3D</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="Cây thông Noel 3D làm từ ký tự mã, kéo để xoay"></canvas>
+<div class="top"><h1>Cây thông mật mã</h1><p class="sub" id="sub">Kéo để xoay · cuộn để phóng to</p></div>
+
+<div class="bar" id="bar" hidden>
+  <button class="pill" id="write" type="button">✎ Để lại lời chúc</button>
+</div>
+
+<!-- Cổng vào: tên + xếp từ thành câu -->
+<div id="gate"><div class="card">
+  <h2>🎄 Chào mừng đến cây thông</h2>
+  <p id="hint"></p>
+  <input id="gname" maxlength="24" placeholder="Tên của bạn" autocomplete="off">
+  <input id="gpass" type="password" inputmode="numeric" placeholder="Mật khẩu admin" autocomplete="off" hidden>
+  <div class="line" id="chosen" aria-label="Câu của bạn"></div>
+  <div class="pool" id="pool"></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="row"><button class="go ghost" id="clear" type="button">Xếp lại</button><button class="go" id="enter" type="button">Vào cây</button></div>
+</div></div>
+
+<!-- Bảng gửi / xem lời chúc -->
+<div id="panel" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <button class="x" id="close" aria-label="Đóng">×</button>
+  <h2 id="pt"></h2>
+  <ul id="list"></ul>
+  <p class="note" id="note"></p>
+  <div id="form">
+    <textarea id="tx" maxlength="160" placeholder="Viết lời chúc của bạn…"></textarea>
+    <div class="row left"><button class="go" id="send" type="button">Gửi lời chúc</button></div>
+  </div>
+</div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
