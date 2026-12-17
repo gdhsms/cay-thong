@@ -88,7 +88,7 @@ export function createTree(cv, { onSignClick } = {}) {
   // --- Vẽ ---
   const mq = matchMedia("(prefers-color-scheme: dark)");
   let lastFont = "";
-  const setFont = (sz, w = "600") => { const f = `${w} ${sz}px "Courier New",monospace`; if (f !== lastFont) { ctx.font = f; lastFont = f; } };
+  const setFont = (sz, w = "600") => { const f = `${w} ${sz}px Consolas,"Courier New",monospace`; if (f !== lastFont) { ctx.font = f; lastFont = f; } };
 
   function drawSign(p, S, d) {
     const w = S * p.pf * Math.max(0.15, 0.06 + 0.02 * p.label.length), h = S * 0.075 * p.pf;
@@ -98,7 +98,7 @@ export function createTree(cv, { onSignClick } = {}) {
     ctx.beginPath(); ctx.moveTo(-w * .2, -h * .5); ctx.lineTo(0, -h * .95); ctx.lineTo(w * .2, -h * .5); ctx.stroke();
     const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, "#cf9455"); g.addColorStop(1, "#9d6633");
     ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.strokeRect(-w / 2, -h / 2, w, h);
-    ctx.font = `700 ${Math.max(6, (h * 0.55) | 0)}px Georgia,serif`; ctx.fillStyle = "#2b1608"; ctx.fillText(p.label, 0, h * 0.04);
+    ctx.font = `700 ${Math.max(6, (h * 0.55) | 0)}px "Segoe UI",Roboto,Arial,sans-serif`; ctx.fillStyle = "#2b1608"; ctx.fillText(p.label, 0, h * 0.04);
     ctx.restore(); lastFont = "";
   }
 
